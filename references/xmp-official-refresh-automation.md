@@ -23,6 +23,7 @@ Use this protocol when refreshing the official XMP Help Center knowledge base.
 - Re-capturing XMP Help Center pages after official documentation changes.
 - Adding newly published pages to the local KB.
 - Re-validating route/how-to/API/release retrieval after a refresh.
+- Processing confirmed `Source Refresh Candidate` items proposed by the LLM WIKI-style hook in `references/source-refresh-candidates.md`.
 
 ## Operating Contract
 
@@ -60,3 +61,4 @@ Record the run id, source URL, page count, image count, reference count, validat
 - Current manifest: `raw-captures/docs-2026-05-12/manifest.json`
 - Current distillation config: `distill_config.json`
 - Source URL: https://help-xmp.mobvista.com/
+- Incremental candidate protocol: `references/source-refresh-candidates.md`

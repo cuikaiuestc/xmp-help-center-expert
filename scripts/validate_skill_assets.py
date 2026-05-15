@@ -25,6 +25,7 @@ REQUIRED_FILES = [
     "references/url_map.md",
     "references/response-review-checklist.md",
     "references/xmp-official-refresh-automation.md",
+    "references/source-refresh-candidates.md",
     "references/image_index.jsonl",
     "scripts/search_kb.py",
     "scripts/archive_helplook_docs.py",
@@ -81,6 +82,9 @@ def check_frontmatter() -> None:
     for trigger in ("XMP", "Open API", "素材报表", "团队管理", "功能更新公告"):
         if trigger not in frontmatter:
             fail(f"SKILL.md description missing trigger: {trigger}")
+    for phrase in ("Fresh Official Source Hook", "Source Refresh Candidate", "references/source-refresh-candidates.md"):
+        if phrase not in text:
+            fail(f"SKILL.md missing source refresh hook phrase: {phrase}")
 
 
 def normalize_reference(ref: str) -> str | None:
@@ -132,6 +136,21 @@ def check_test_prompts() -> None:
                 fail(f"{case['id']} must_check items must be strings")
             if item.startswith("references/") and item.endswith(".md") and not (ROOT / item).exists():
                 fail(f"{case['id']} references missing path: {item}")
+    if "official_source_refresh_candidate" not in seen:
+        fail("test-prompts.json missing official_source_refresh_candidate regression case")
+
+
+def check_source_refresh_protocol() -> None:
+    text = (ROOT / "references" / "source-refresh-candidates.md").read_text(encoding="utf-8")
+    for phrase in (
+        "LLM WIKI-style incremental ingestion gate",
+        "Candidate Criteria",
+        "Reject Criteria",
+        "Confirmation needed",
+        "references/url_map.md",
+    ):
+        if phrase not in text:
+            fail(f"source-refresh-candidates.md missing phrase: {phrase}")
 
 
 def check_image_index() -> None:
@@ -241,6 +260,7 @@ def main() -> int:
     check_frontmatter()
     check_skill_references()
     check_test_prompts()
+    check_source_refresh_protocol()
     check_image_index()
     check_distillation()
     check_search_companions()

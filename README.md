@@ -11,8 +11,9 @@ This project converts a scattered official help center into a reusable AI operat
 - **Faster support and onboarding**: users can ask natural-language XMP questions and get routed to the correct official document instead of manually browsing the help center.
 - **Traceable answers**: every substantive answer is grounded in local official references, URL maps, image evidence, and validation reports.
 - **Reusable support boundary**: the skill explicitly separates public documentation facts from private account state, preventing unsupported claims about permissions, delivery, API tokens, or backend errors.
+- **LLM WIKI-style growth loop**: when a conversation exposes a useful new official XMP Help Center URL, the skill can propose a `Source Refresh Candidate` instead of silently ignoring it or crawling without approval.
 - **Repeatable maintenance**: archive, distillation, search, and validation scripts make future refreshes auditable instead of one-off manual work.
-- **Product knowledge leverage**: 41 official pages, 35 distilled source notes, 10 scenario patterns, 374 image evidence items, 10 regression prompts, and 3 answer fixtures are packaged as one validated Codex skill.
+- **Product knowledge leverage**: 41 official pages, 35 distilled source notes, 11 scenario patterns, 374 image evidence items, 11 regression prompts, and 3 answer fixtures are packaged as one validated Codex skill.
 
 In practical terms, the skill reduces repeated documentation lookup, improves answer consistency, and gives support/product/operations teams a controlled way to reuse official XMP knowledge inside Codex.
 
@@ -26,13 +27,14 @@ In practical terms, the skill reduces repeated documentation lookup, improves an
 
 ## Current Status
 
-- Version: 1.1.0
+- Version: 1.2.0
 - Detail pages archived: 41/41
 - Localized images: 374
 - Reference Markdown files: 35
 - Skill support files: `SKILL.md`, `test-prompts.json`, `references/url_map.md`, `references/response-review-checklist.md`, `references/xmp-official-refresh-automation.md`
-- Scenario patterns: 10
+- Scenario patterns: 11
 - Response fixtures: 3
+- Regression prompts: 11
 - Retrieval checks: 4/4 passed
 
 ## Quick Install
@@ -80,11 +82,25 @@ python3 scripts/build_bundle.py --output /tmp/xmp-help-center-expert.zip
 
 The bundle includes the skill package and local evidence assets, excluding `.git`, caches, virtual environments, and generated zip files.
 
+## LLM WIKI-Style Source Refresh
+
+The skill includes a Fresh Official Source Hook modeled after the `facebook-ads-expert` source-refresh pattern. After answering, it checks whether the conversation revealed a useful public official XMP source that is missing, partial, or newer than the local capture.
+
+When triggered, the skill should append a `Source Refresh Candidate` section that:
+
+- names the candidate official URL or title;
+- explains why it qualifies;
+- proposes the capture -> distill -> validate -> `url_map` update path;
+- asks for confirmation before any capture or distillation.
+
+The detailed protocol is in `references/source-refresh-candidates.md`; the full refresh operating contract remains in `references/xmp-official-refresh-automation.md`.
+
 ## Folder Contract
 
 - `raw-captures/`: original captured Markdown and manifest.
 - `raw-sources/images/`: localized image files copied from captured pages.
 - `references/`: distilled source notes and hand-written scenario patterns.
+- `references/source-refresh-candidates.md`: LLM WIKI-style incremental official-source ingestion protocol.
 - `references/image_index.jsonl`: searchable index for image evidence.
 - `reports/`: archive, distillation, and validation reports.
 - `scripts/`: copied distillation/search/validation scripts from `knowledge-base-distiller`.

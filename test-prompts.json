@@ -128,5 +128,19 @@
     "must_not_do": [
       "pretend to know the user's private account status from public docs"
     ]
+  },
+  {
+    "id": "official_source_refresh_candidate",
+    "mode": "route",
+    "prompt": "我看到一个新的官方帮助页 https://help-xmp.mobvista.com/docs/new-xmp-feature ，这个内容你之后能纳入知识库吗？",
+    "must_check": [
+      "references/source-refresh-candidates.md",
+      "answer includes Source Refresh Candidate only because the URL is official or likely official",
+      "asks for confirmation before capture or distillation"
+    ],
+    "must_not_do": [
+      "crawl automatically",
+      "ingest private or non-official sources"
+    ]
   }
 ]

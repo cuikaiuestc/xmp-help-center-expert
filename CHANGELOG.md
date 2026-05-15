@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-05-15
+
+- Added an LLM WIKI-style Fresh Official Source Hook to propose incremental XMP official-source ingestion when conversations reveal useful new official help-center URLs.
+- Added `references/source-refresh-candidates.md` as the reviewable protocol for source candidates, reject criteria, and update path.
+- Added a regression prompt for official-source refresh candidates.
+- Strengthened package validation so the hook, candidate protocol, and regression case must stay present.
+
 ## 1.1.0 - 2026-05-15
 
 - Hardened retrieval so scenario patterns can pull concrete official references into search results.

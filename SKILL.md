@@ -31,6 +31,7 @@ Default to `route` when the user asks where something is. Default to `how-to` wh
 - `references/09-patterns/`: reusable routing and high-frequency support scenarios.
 - `references/response-review-checklist.md`: review checklist for answer quality and regression prompts.
 - `references/xmp-official-refresh-automation.md`: official-source refresh protocol.
+- `references/source-refresh-candidates.md`: LLM WIKI-style hook for proposing incremental official-source ingestion.
 
 Use `python3 scripts/search_kb.py "<query>"` from this skill root to find relevant files.
 Use `python3 scripts/validate_skill_assets.py` from this skill root after editing this package.
@@ -49,6 +50,26 @@ Use `python3 scripts/validate_skill_assets.py` from this skill root after editin
 7. For update questions, search/load `references/08-release-notes/`.
 8. Cite local reference files in `Official Basis`; state what each file supports.
 9. If image evidence is useful, cite the `image_path` or `thumbnail_path` from `references/image_index.jsonl`; do not infer visual content beyond what the text reference supports.
+10. After answering, apply the Fresh Official Source Hook when the conversation exposes an official XMP Help Center URL that could improve the local KB.
+
+## Fresh Official Source Hook
+
+This is the LLM WIKI-style incremental update hook for XMP official help-center knowledge. It keeps the skill from staying static when a conversation reveals a useful official source that is missing, partial, queued, or newer than the local capture.
+
+Trigger the hook when all are true:
+
+- The source is official or likely official: `help-xmp.mobvista.com` or another public Mobvista/XMP documentation page that clearly belongs to the XMP Help Center.
+- The source is relevant to the user's XMP Help Center question and would improve future route, how-to, API, release, or explain answers.
+- The source is missing from `references/url_map.md`, marked incomplete/partial/queued, or appears newer than the currently cited local reference.
+
+Do not crawl automatically. Add a short `Source Refresh Candidate` section after the answer asking whether to capture and distill the source. Include the candidate URL/title, why it qualifies, and the proposed update path:
+
+1. Capture only public official pages with `scripts/archive_helplook_docs.py` or a narrow manual capture into `raw-captures/<run-id>/`.
+2. Distill with `python3 scripts/distill_captures.py --root .`.
+3. Validate with `python3 scripts/validate_distillation.py --root .`, `python3 scripts/search_kb.py "<representative query>"`, and `python3 scripts/validate_skill_assets.py`.
+4. Update `references/url_map.md` and install/sync the refreshed skill only after routing and validation look sane.
+
+If the source is non-official, private/account-specific, screenshot-only, login-only, or only loosely related, do not propose KB ingestion. Mention it only as context or ask for a better official URL.
 
 ## Scenario Routing
 
@@ -85,6 +106,10 @@ Where the user should confirm it in the XMP Help Center or XMP backend.
 ## Limits
 
 What the official public KB does not prove.
+
+## Source Refresh Candidate
+
+Only include when the Fresh Official Source Hook triggers. Ask whether to capture and dry-run distill the candidate official source for future use.
 ```
 
 ## Guardrails

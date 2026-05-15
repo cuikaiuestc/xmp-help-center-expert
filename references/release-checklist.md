@@ -18,6 +18,7 @@ Use this checklist before publishing or updating the public GitHub repository.
 - Run both package and distillation validators from the skill root.
 - Confirm `NOTICE` is present because the repository includes official third-party help-center evidence.
 - Do not claim the package can diagnose private XMP account state.
+- Confirm the Fresh Official Source Hook still asks before capture/distillation and only proposes public official XMP sources.
 
 ## Use Cases
 
@@ -33,7 +34,8 @@ Use this checklist before publishing or updating the public GitHub repository.
 4. Compare source and installed copies with `diff -qr`.
 5. Update `VERSION` and `CHANGELOG.md`.
 6. Build a distributable bundle with `python3 scripts/build_bundle.py --output /tmp/xmp-help-center-expert.zip`.
-7. Commit and push to the public GitHub repository.
+7. Confirm `references/source-refresh-candidates.md` and the `official_source_refresh_candidate` regression prompt are present.
+8. Commit and push to the public GitHub repository.
 
 ## Limitations
 
@@ -46,3 +48,4 @@ Use this checklist before publishing or updating the public GitHub repository.
 - Validation script: `scripts/validate_skill_assets.py`
 - Bundle script: `scripts/build_bundle.py`
 - Distillation config: `distill_config.json`
+- Source refresh candidate protocol: `references/source-refresh-candidates.md`
