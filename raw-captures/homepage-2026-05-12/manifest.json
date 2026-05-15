@@ -1,0 +1,15 @@
+[
+  {
+    "id": "xmp-help-homepage-2026-05-12",
+    "title": "XMP 帮助中心首页",
+    "input_url": "https://help-xmp.mobvista.com/",
+    "final_url": "https://help-xmp.mobvista.com/",
+    "path": "homepage.md",
+    "source_type": "official_help_center_homepage",
+    "authority_level": "official",
+    "confidentiality": "public",
+    "captured_at": "2026-05-12",
+    "tags": ["XMP", "Mobvista", "Help Center", "HelpLook", "homepage", "navigation"],
+    "notes": "Only the homepage/navigation layer was captured. Linked documentation pages were not crawled in this pass."
+  }
+]

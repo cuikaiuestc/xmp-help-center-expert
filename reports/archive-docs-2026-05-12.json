@@ -1,0 +1,10 @@
+{
+  "run_id": "docs-2026-05-12",
+  "pages": 41,
+  "ok": 41,
+  "failed": 0,
+  "skipped_no_article": 0,
+  "images": 374,
+  "manifest": "raw-captures/docs-2026-05-12/manifest.json",
+  "image_index": "references/image_index.jsonl"
+}
